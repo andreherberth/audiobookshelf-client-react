@@ -27,7 +27,7 @@ export default function LibraryLayoutWrapper({ children }: LibraryLayoutWrapperP
   const isLibraryItemPage = pathname.includes('/item/')
   const isBatchEditPage = pathname.endsWith('/batch')
   const isStatsPage = pathname.endsWith('/stats')
-  const isUploadPage = pathname.endsWith('/upload')
+  const isUploadPage = pathname.endsWith('/upload') || pathname.endsWith('/add-torrent')
   const showToolbar = !isLibraryItemPage && !isBatchEditPage && !isStatsPage && !isUploadPage
   const showCoverSizeWidget =
     !isLibraryItemPage &&
