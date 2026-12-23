@@ -148,6 +148,13 @@ export default function SideRailContent({
       adminOnly: true
     },
     {
+      icon: <span className="material-symbols text-2xl">downloading</span>,
+      label: t('ButtonTorrent'),
+      href: `/library/${libraryId}/add-torrent`,
+      mediaType: 'book' as const,
+      adminOnly: true
+    },
+    {
       icon: <span className="material-symbols text-2xl">upload</span>,
       label: t('ButtonUpload'),
       href: `/library/${libraryId}/upload`,

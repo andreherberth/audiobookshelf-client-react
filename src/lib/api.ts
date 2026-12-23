@@ -106,6 +106,7 @@ import {
   UserLoginResponse,
   UserYearStats
 } from '../types/api'
+import type { TorrentDownload } from '@/types/torrent'
 
 import { ApiError, NetworkError, UnauthorizedError } from './apiErrors'
 import { apiPath } from './backendPath'
@@ -1735,4 +1736,20 @@ export async function removeAuthorImage(authorId: string): Promise<AuthorRespons
  */
 export async function getLibraryStats(libraryId: string): Promise<LibraryStatsResponse> {
   return apiRequest<LibraryStatsResponse>(apiPath`/api/libraries/${libraryId}/stats`)
+}
+
+export async function getTorrents(): Promise<{ torrents: TorrentDownload[] }> {
+  return apiRequest<{ torrents: TorrentDownload[] }>('/api/torrents')
+}
+
+export async function cancelTorrent(id: string): Promise<void> {
+  return apiRequest<void>(apiPath`/api/torrents/${id}`, {
+    method: 'DELETE'
+  })
+}
+
+export async function retryTorrent(id: string): Promise<TorrentDownload> {
+  return apiRequest<TorrentDownload>(apiPath`/api/torrents/${id}/retry`, {
+    method: 'POST'
+  })
 }
